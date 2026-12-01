@@ -125,6 +125,8 @@ Alle Texte stehen in `lib/inhalte/` und sind als **Entwurfstexte** markiert. Bit
 
 **Farben:** Die Leitfarbe steht in `app/globals.css` unter `--marke` (dazu `--marke-dunkel`, `--marke-zart`). Für die Uni-Farben genügt es, diese drei Werte anzupassen.
 
+**Hintergrundvideo:** `public/videos/hero-klassenzimmer.mp4` (leeres Klassenzimmer, 14 Sek., 1920 × 1080) mit Standbild `hero-klassenzimmer.jpg`, eingebunden in `components/HeroVideo.tsx`. Quelle: Pexels, Video 5734765 ([pexels.com/video/5734765](https://www.pexels.com/video/5734765/)), Pexels-Lizenz – kostenlos nutzbar, Namensnennung nicht verpflichtend (Pexels steht trotzdem in der Fußzeile; den Namen der Urheberin oder des Urhebers bei Gelegenheit ergänzen). Das Video läuft ohne Ton, lässt sich oben rechts anhalten und startet bei „Bewegung reduzieren“ und auf Handys nicht von selbst (dann nur das Standbild). Zum Austauschen einfach beide Dateien unter gleichem Namen ersetzen.
+
 Weitere wichtige Dateien: `components/module/` (Lernschritte je Modul und ihre Abschlussbedingungen), `lib/lernbegleiter/phasen.ts` (Gesprächssteuerung), `lib/ki/` (KI-Anbindung über OpenRouter oder Claude API), `lib/arbeitsblatt.ts` (Struktur des Arbeitsblatts), `components/Arbeitsblatt.tsx` (Anzeige, Bearbeitung, Druckfassung), `app/api/` (Schnittstellen), `app/globals.css` (Design).
 
 Vor einem Push prüfen:

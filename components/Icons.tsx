@@ -55,6 +55,18 @@ export const IconSchloss = (p: IconProps) => (
   </Svg>
 );
 
+export const IconPause = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="M9 5v14M15 5v14" />
+  </Svg>
+);
+
+export const IconPlay = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="M8 5l11 7-11 7z" />
+  </Svg>
+);
+
 export const IconKi = (p: IconProps) => (
   <Svg {...p}>
     <path d="M10 3l1.6 4.4L16 9l-4.4 1.6L10 15l-1.6-4.4L4 9l4.4-1.6z" />
@@ -69,7 +81,13 @@ export const IconSchluessel = (p: IconProps) => (
   </Svg>
 );
 
-export const IconHaken = (p: IconProps) => (
+export const IconGithub = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" />
+  </Svg>
+);
+
+export const IconHaken =(p: IconProps) => (
   <Svg {...p}>
     <path d="m5 12.5 4.5 4.5L19 7.5" />
   </Svg>

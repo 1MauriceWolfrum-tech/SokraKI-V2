@@ -6,6 +6,7 @@ import { useEffect } from "react";
 import { Hinweis } from "@/components/Bausteine";
 import { IconHaken, IconPfeilLinks, IconPfeilRechts, IconSanduhr, IconSchloss } from "@/components/Icons";
 import { KiMarke } from "@/components/KiHinweis";
+import { ModulQuellen } from "@/components/ModulQuellen";
 import { SCHRITTE, modulFrei } from "@/components/module";
 import { useFortschritt, zahl } from "@/lib/fortschritt";
 import { MODULE, modulMeta } from "@/lib/inhalte/kurs";
@@ -97,6 +98,8 @@ export default function ModulSeite() {
       </section>
 
       <div className="seite-zweispaltig">
+        <div className="seitenspalte">
+        <div className="seitenspalte-innen">
         <nav className="seitennav schrittnav" aria-label="Lernschritte">
           <p className="seitennav-titel">Lernschritte</p>
           <ol>
@@ -120,6 +123,9 @@ export default function ModulSeite() {
             })}
           </ol>
         </nav>
+        <ModulQuellen id={meta.id} />
+        </div>
+        </div>
 
         <div className="seiteninhalt">
           <p className="schritt-zaehler">

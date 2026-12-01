@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Illustration } from "@/components/Illustration";
+import { HeroVideo } from "@/components/HeroVideo";
 import {
   IconHaken,
   IconNiveau,
@@ -42,7 +42,8 @@ export default function Kursseite() {
 
   return (
     <>
-      <section className="held">
+      <section className="held held-mit-video">
+        <HeroVideo />
         <div className="held-innen">
           <div className="held-text">
             <nav aria-label="Brotkrümelnavigation" className="brotkrumen">
@@ -67,7 +68,6 @@ export default function Kursseite() {
               </p>
             )}
           </div>
-          <Illustration />
         </div>
         <div className="infobox">
           {INFOS.map(({ Icon, text }) => (
@@ -93,9 +93,20 @@ export default function Kursseite() {
         <div className="seiteninhalt">
           <section id="ueberblick">
             <h2>Überblick</h2>
-            {KURS.ueberblick.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
+            <p>{KURS.ueberblick.einstieg}</p>
+            <ul className="stichpunkte">
+              {KURS.ueberblick.punkte.map((p) => {
+                const [kopf, rest] = p.split(": ");
+                return (
+                  <li key={p}>
+                    <strong>{kopf}:</strong> {rest}
+                  </li>
+                );
+              })}
+            </ul>
+            <p>
+              <strong>{KURS.ueberblick.fazit}</strong>
+            </p>
           </section>
 
           <section id="lernziele">
@@ -113,10 +124,7 @@ export default function Kursseite() {
 
           <section id="lernpfad">
             <h2>Lernpfad</h2>
-            <p>
-              Die Module bauen aufeinander auf. Ein Modul öffnet sich, sobald das vorherige abgeschlossen ist – so kennst
-              du vor dem Gespräch mit dem KI-Lernbegleiter bereits die Grundlagen.
-            </p>
+            <p>Die Module bauen aufeinander auf und öffnen sich nacheinander.</p>
             <ol className="lernpfad">
               {status.map((m) => {
                 const zustand = m.fertig ? "fertig" : !m.frei ? "gesperrt" : m.erledigt > 0 ? "begonnen" : "offen";
