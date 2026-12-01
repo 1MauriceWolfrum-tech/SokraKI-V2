@@ -37,6 +37,8 @@ const nextConfig: NextConfig = {
           },
           { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
           { key: "Cross-Origin-Resource-Policy", value: "same-origin" },
+          // Nur über HTTPS erreichbar (wirkt erst, wenn die Seite per HTTPS ausgeliefert wird).
+          ...(entwicklung ? [] : [{ key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" }]),
         ],
       },
       {

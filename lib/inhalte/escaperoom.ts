@@ -3,7 +3,7 @@
 // dem Feedback; die Rückmeldungen zu den falschen Antworten sind Entwürfe und sollten noch überarbeitet werden.
 // Offen: ein vierter Raum und kurze KI-Videos zur Auflösung je Raum.
 
-export type RaumNachricht = { von: "person" | "ki" | "notiz"; text: string };
+type RaumNachricht = { von: "person" | "ki" | "notiz"; text: string };
 
 export type Raum = {
   id: string;

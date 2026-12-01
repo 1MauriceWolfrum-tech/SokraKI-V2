@@ -27,17 +27,15 @@ export class OpenRouterFehler extends Error {
     this.eigenerHinweis = hinweis;
   }
 
+  // Text für die Lernenden – ohne Hinweise auf die Konfiguration. Details stehen im Server-Log.
   get hinweis(): string {
-    if (this.eigenerHinweis) return this.eigenerHinweis;
+    if (this.eigenerHinweis) return "Die KI ist gerade nicht verfügbar.";
     switch (this.status) {
       case 401:
-        return "OpenRouter-Zugang abgelehnt – prüfe OPENROUTER_API_KEY.";
       case 402:
-        return "Das OpenRouter-Guthaben ist aufgebraucht.";
       case 403:
-        return "OpenRouter hat die Anfrage abgelehnt.";
       case 404:
-        return "Kein passender KI-Anbieter gefunden – prüfe OPENROUTER_MODELL.";
+        return "Die KI ist gerade nicht verfügbar.";
       case 408:
         return "Die KI hat zu lange gebraucht.";
       case 429:

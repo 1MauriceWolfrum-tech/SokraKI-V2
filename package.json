@@ -1,8 +1,8 @@
 {
-  "name": "sokraki-v2",
-  "version": "0.2.0",
+  "name": "sokraki",
+  "version": "1.0.0",
   "private": true,
-  "description": "KI bildungsgerecht im Unterricht einsetzen – Selbstlernkurs-Prototyp (V2)",
+  "description": "KI bildungsgerecht im Unterricht einsetzen – interaktiver Selbstlernkurs",
   "engines": {
     "node": ">=20.9.0"
   },
@@ -10,10 +10,11 @@
     "dev": "next dev -H localhost",
     "dev:netzwerk": "node scripts/dev-netzwerk.mjs",
     "build": "next build",
-    "start": "next start -H localhost",
+    "start": "next start",
     "typecheck": "tsc --noEmit",
     "sicherheit": "npm audit --omit=dev",
-    "schutz-aktivieren": "git config core.hooksPath .githooks"
+    "schutz-aktivieren": "git config core.hooksPath .githooks",
+    "start:lokal": "next start -H localhost"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.4.0",

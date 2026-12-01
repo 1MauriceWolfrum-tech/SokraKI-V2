@@ -18,7 +18,7 @@ function raumSchluessel(id: string) {
   return `m3:${id}`;
 }
 
-export function raumGeloest(w: Werte, id: string): boolean {
+function raumGeloest(w: Werte, id: string): boolean {
   return (w[raumSchluessel(id)] as RaumStand | undefined)?.geloest === true;
 }
 

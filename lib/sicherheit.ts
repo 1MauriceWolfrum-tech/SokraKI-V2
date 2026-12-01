@@ -38,10 +38,32 @@ export async function liesJsonAnfrage(request: Request): Promise<{ daten: unknow
   }
 }
 
-// Die KI wird nur für Aufrufe vom eigenen Rechner genutzt. Das schützt vor Geräten im WLAN
-// (npm run dev:netzwerk) und vor fremden Seiten, die per DNS-Rebinding auf localhost zeigen.
+// Öffentliche Adressen, unter denen die KI genutzt werden darf (z. B. KI_ERLAUBTE_HOSTS=sokraki.example.de).
+// Standard: keine – online läuft der Kurs dann mit vorbereiteten Inhalten, ohne Kosten und ohne Datenweitergabe.
+const ERLAUBTE_HOSTS = (process.env.KI_ERLAUBTE_HOSTS ?? "")
+  .split(",")
+  .map((h) => h.trim().toLowerCase())
+  .filter(Boolean);
+
+// Die KI wird genutzt, wenn die Anfrage vom eigenen Rechner kommt oder von einer freigeschalteten Adresse.
+// Lokal schützt das vor Geräten im WLAN (npm run dev:netzwerk) und vor DNS-Rebinding. Online muss die Anfrage
+// zusätzlich aus dem Browser von genau dieser Seite stammen – Skripte ohne Origin-Angabe bekommen keine KI.
 export function kiFuerAnfrageErlaubt(request: Request): boolean {
-  return LOKALER_HOST.test(request.headers.get("host") ?? "");
+  const host = (request.headers.get("host") ?? "").toLowerCase();
+  if (LOKALER_HOST.test(host)) return true;
+  return ERLAUBTE_HOSTS.includes(host) && request.headers.get("origin") === `https://${host}`;
 }
 
-export const HINWEIS_NUR_LOKAL = "Die KI ist nur auf dem eigenen Rechner verfügbar.";
+// Für die Anzeige im Kurs: Ist die KI unter dieser Adresse grundsätzlich freigeschaltet?
+export function kiFuerHostFreigeschaltet(request: Request): boolean {
+  const host = (request.headers.get("host") ?? "").toLowerCase();
+  return LOKALER_HOST.test(host) || ERLAUBTE_HOSTS.includes(host);
+}
+
+// Grobe Kennung des Besuchers für das Limit pro Person. Wird nur im Arbeitsspeicher gehalten, nie gespeichert.
+export function besucherKennung(request: Request): string {
+  const weitergeleitet = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  return weitergeleitet || request.headers.get("x-real-ip") || "lokal";
+}
+
+export const HINWEIS_NICHT_FREIGESCHALTET = "Die KI ist in dieser Version nicht freigeschaltet.";

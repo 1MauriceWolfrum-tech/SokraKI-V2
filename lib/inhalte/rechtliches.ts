@@ -6,9 +6,16 @@
 export const BETREIBER = {
   name: "Maurice Sven Wolfrum",
   anschrift: ["Pestalozzistraße 9a", "96052 Bamberg"],
-  hosting: "Derzeit keins – die Anwendung läuft nur lokal auf dem eigenen Rechner.",
   aufsicht: "das Bayerische Landesamt für Datenschutzaufsicht (BayLDA), Promenade 18, 91522 Ansbach",
 };
+
+// Beim Deploy eintragen. Solange hier Platzhalter stehen, wird die Seite nicht in Suchmaschinen aufgenommen.
+export const HOSTING = {
+  anbieter: "[Name und Anschrift des Hosting-Anbieters]",
+  logDauer: "[Speicherdauer der Server-Logdateien laut Anbieter, z. B. 7 Tage]",
+};
+
+export const IST_VOLLSTAENDIG = !Object.values(HOSTING).some((w) => w.startsWith("["));
 
 // Verantwortlich für den Inhalt und Ansprechpersonen bei Fragen.
 export const KONTAKTE = [
@@ -20,7 +27,7 @@ export const KONTAKTE = [
 export const PROJEKT = {
   name: "SokraKI – KI bildungsgerecht im Unterricht einsetzen",
   kontext:
-    "Prototyp aus dem Seminar „Multimediale Lernumgebungen“, Lehrstuhl für Wirtschaftspädagogik, Otto-Friedrich-Universität Bamberg",
+    "Entwickelt im Seminar „Multimediale Lernumgebungen“, Lehrstuhl für Wirtschaftspädagogik, Otto-Friedrich-Universität Bamberg",
   team: "Projektgruppe „Multimediale Lernumgebung“",
 };
 

@@ -18,7 +18,7 @@ import {
 import type { Beitrag, GespraechsZustand, SzenarioId, Werte } from "@/lib/typen";
 
 // Fasst die Entscheidung aus Modul 3 für den Lernbegleiter zusammen.
-export function entscheidungstext(w: Werte, szenario: SzenarioId): string {
+function entscheidungstext(w: Werte, szenario: SzenarioId): string {
   if (szenario === "a") {
     const option = FALL_A.optionen.find((o) => o.id === w["m3:a:option"]);
     if (!option) return "Noch keine Entscheidung getroffen.";

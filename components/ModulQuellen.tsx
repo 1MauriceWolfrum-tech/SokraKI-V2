@@ -30,7 +30,7 @@ export function ModulQuellen({ id }: { id: ModulId }) {
       ) : (
         <>
           <p className="modulquellen-kopf">Literatur</p>
-          <p className="modulquellen-leer">Keine externe Literatur – Entwurf des Projektteams.</p>
+          <p className="modulquellen-leer">Keine externe Literatur – eigene Inhalte des Projektteams.</p>
         </>
       )}
       <Link href="/nachschlagen" className="modulquellen-link">

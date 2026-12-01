@@ -17,7 +17,7 @@ export const THEMEN: Record<ThemaId, { titel: string; zielgruppe: string; prompt
   },
 };
 
-// Sokratische Planung (wie in Prototyp 1): Der Coach fragt, die Lehrkraft entscheidet.
+// Sokratische Planung (wie in der ersten Kursversion): Der Coach fragt, die Lehrkraft entscheidet.
 // Aus den Antworten entsteht ein strukturierter Prompt mit vorgegebenem Denkweg (Chain of Thought).
 export type PlanAntwort = { wahl: number[]; eigen: string };
 

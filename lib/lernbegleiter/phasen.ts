@@ -4,14 +4,14 @@ import type { OptionId } from "@/lib/inhalte/modul3";
 
 // Gesprächssteuerung nach dem 5-Phasen-Leitfaden. Die App legt die Phase fest, nicht das Sprachmodell.
 
-export const PHASEN_ANZAHL = 5;
+const PHASEN_ANZAHL = 5;
 
 export function startZustand(): GespraechsZustand {
   return { phase: 1, nachgehakt: false, zuege: 0, abgeschlossen: false };
 }
 
 // Eine Antwort gilt als knapp, wenn sie kurz ist oder keine Begründung erkennen lässt.
-export function istKnapp(text: string): boolean {
+function istKnapp(text: string): boolean {
   const t = text.trim();
   if (t.length < 60) return true;
   return t.length < 120 && !/\b(weil|da|denn|dadurch|deshalb|damit|sodass|daher|zum Beispiel|z\. ?B\.)\b/i.test(t);
@@ -30,7 +30,7 @@ export function naechsterSchritt(z: GespraechsZustand, antwort: string): Schritt
   return { zustand: { phase: z.phase + 1, nachgehakt: false, zuege, abgeschlossen: false }, art: "frage" };
 }
 
-export function optionAus(entscheidung: string): OptionId {
+function optionAus(entscheidung: string): OptionId {
   const m = entscheidung.match(/Option ([ABC])/);
   return (m?.[1] as OptionId) ?? "A";
 }

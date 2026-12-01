@@ -53,7 +53,7 @@ export default function Kursseite() {
             </nav>
             <div className="chips">
               <span className="chip chip-hellblau">Selbstlernkurs</span>
-              <span className="chip chip-flieder">Prototyp V2</span>
+              <span className="chip chip-flieder">Kostenlos &amp; ohne Anmeldung</span>
             </div>
             <h1>
               KI <em>bildungsgerecht</em> im Unterricht einsetzen

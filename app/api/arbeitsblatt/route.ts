@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { ARBEITSBLATT_SCHEMA, istArbeitsblatt, sindSchwachstellen } from "@/lib/arbeitsblatt";
 import { ENTWUERFE, THEMEN } from "@/lib/inhalte/bonus";
 import { KI_MODUS, KiFormatFehler, fehlerHinweis, frageKi, type KiAnfrage } from "@/lib/ki/client";
-import { HINWEIS_NUR_LOKAL, kiFuerAnfrageErlaubt, liesJsonAnfrage } from "@/lib/sicherheit";
+import { HINWEIS_NICHT_FREIGESCHALTET, besucherKennung, kiFuerAnfrageErlaubt, liesJsonAnfrage } from "@/lib/sicherheit";
 import { MAX_PROMPT_ZEICHEN, type ArbeitsblattAnfrage, type ArbeitsblattAntwort, type ThemaId } from "@/lib/typen";
 
 // Arbeitsblatt im Bonusmodul: Entwurf erzeugen und Verbesserungsvorschläge der Lernenden einarbeiten.
@@ -87,10 +87,10 @@ export async function POST(request: Request) {
       ohneKi(anfrage.aktion === "ueberarbeiten" ? "Ohne KI-Zugang setzt du deine Vorschläge selbst in den Feldern um." : undefined),
     );
   }
-  if (!kiFuerAnfrageErlaubt(request)) return NextResponse.json(ohneKi(`${HINWEIS_NUR_LOKAL} ${weiter}`));
+  if (!kiFuerAnfrageErlaubt(request)) return NextResponse.json(ohneKi(`${HINWEIS_NICHT_FREIGESCHALTET} ${weiter}`));
 
   try {
-    const blatt: unknown = JSON.parse(await frageKi(kiAnfrage(anfrage)));
+    const blatt: unknown = JSON.parse(await frageKi({ ...kiAnfrage(anfrage), besucher: besucherKennung(request) }));
     if (!istArbeitsblatt(blatt)) throw new KiFormatFehler("Antwort passt nicht zum Arbeitsblatt-Format.");
     const antwort: ArbeitsblattAntwort = { blatt, modus: KI_MODUS };
     return NextResponse.json(antwort);
