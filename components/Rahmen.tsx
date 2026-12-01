@@ -18,7 +18,7 @@ export function Kopfzeile() {
           </span>
           <span className="marke-text">
             SokraKI
-            <span className="marke-unterzeile">Selbstlernkurs · Prototyp</span>
+            <span className="marke-unterzeile">Selbstlernkurs</span>
           </span>
         </Link>
         <nav aria-label="Hauptnavigation" className="kopf-nav">
@@ -42,7 +42,7 @@ export function Fusszeile() {
       <div className="fusszeile-innen">
         <div className="fusszeile-text">
           <p>
-            Prototyp aus dem Seminar „Multimediale Lernumgebungen“ (Wirtschaftspädagogik). Alle Personen in den Fällen
+            Entwickelt im Seminar „Multimediale Lernumgebungen“ (Wirtschaftspädagogik, Universität Bamberg). Alle Personen in den Fällen
             sind erfunden. Deine Antworten bleiben in diesem Browser. Hintergrundvideo: Pexels.
           </p>
           <nav aria-label="Rechtliches und Links" className="fusszeile-links">

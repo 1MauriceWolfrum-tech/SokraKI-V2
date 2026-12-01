@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { KI_MODUS, fehlerHinweis } from "@/lib/ki/client";
 import { kiFrage } from "@/lib/ki/lernbegleiter";
 import { naechsterSchritt, skriptFrage, skriptText, startZustand } from "@/lib/lernbegleiter/phasen";
-import { HINWEIS_NUR_LOKAL, kiFuerAnfrageErlaubt, liesJsonAnfrage } from "@/lib/sicherheit";
+import { HINWEIS_NICHT_FREIGESCHALTET, besucherKennung, kiFuerAnfrageErlaubt, liesJsonAnfrage } from "@/lib/sicherheit";
 import { MAX_BEITRAEGE, MAX_ZEICHEN, type BegleiterAnfrage, type BegleiterAntwort, type KiModus } from "@/lib/typen";
 
 // Einzige Stelle, an der der Lernbegleiter mit dem Sprachmodell spricht.
@@ -59,10 +59,10 @@ export async function POST(request: Request) {
   let text: string | null = null;
 
   if (modus !== "skript" && schritt.art !== "abschluss" && !kiFuerAnfrageErlaubt(request)) {
-    hinweis = `${HINWEIS_NUR_LOKAL} Der Lernbegleiter folgt dem Leitfaden.`;
+    hinweis = `${HINWEIS_NICHT_FREIGESCHALTET} Der Lernbegleiter folgt dem Leitfaden.`;
   } else if (modus !== "skript" && schritt.art !== "abschluss") {
     try {
-      const ergebnis = await kiFrage(szenario, entscheidung, verlauf, schritt);
+      const ergebnis = await kiFrage(szenario, entscheidung, verlauf, schritt, besucherKennung(request));
       text = ergebnis.text;
       if (ergebnis.korrigiert) {
         hinweis = text

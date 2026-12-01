@@ -43,7 +43,7 @@ export default function Impressum() {
 
       <h2>Haftung für Inhalte</h2>
       <p>
-        Die Inhalte sind Entwurfstexte eines Studienprojekts und wurden mit Sorgfalt erstellt. Für Richtigkeit,
+        Die Inhalte sind in einem Studienprojekt entstanden und wurden mit Sorgfalt erstellt. Für Richtigkeit,
         Vollständigkeit und Aktualität übernehmen wir keine Gewähr. Alle Personen und Betriebe in den Fällen sind
         erfunden.
       </p>

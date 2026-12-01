@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Kontaktliste } from "@/components/Kontakte";
-import { Rechtsseite } from "@/components/Rechtstext";
-import { BETREIBER, SPEICHER } from "@/lib/inhalte/rechtliches";
+import { Angabe, Rechtsseite } from "@/components/Rechtstext";
+import { BETREIBER, HOSTING, SPEICHER } from "@/lib/inhalte/rechtliches";
 
 export const metadata: Metadata = { title: "Datenschutz · SokraKI" };
 
@@ -33,11 +33,10 @@ export default function Datenschutz() {
       </p>
       <ul className="stichpunkte">
         <li>
-          <strong>Lokaler Betrieb:</strong> Die Daten bleiben auf dem eigenen Rechner.
+          <strong>Hosting:</strong> <Angabe>{HOSTING.anbieter}</Angabe>, verarbeitet in unserem Auftrag (Art. 28 DSGVO)
         </li>
         <li>
-          <strong>Hosting-Anbieter:</strong> {BETREIBER.hosting} Bei einer Veröffentlichung wird dieser Abschnitt
-          ergänzt.
+          <strong>Speicherdauer der Logdateien:</strong> <Angabe>{HOSTING.logDauer}</Angabe>
         </li>
         <li>
           <strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO (sicherer Betrieb der Website)

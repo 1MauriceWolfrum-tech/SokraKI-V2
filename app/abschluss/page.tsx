@@ -58,7 +58,7 @@ export default function Abschluss() {
           ))}
         </ul>
         <p className="urkunde-fuss">
-          Umfang ca. {bonusFertig ? 75 : 60} Minuten · Prototyp aus dem Seminar „Multimediale Lernumgebungen“ – keine
+          Umfang ca. {bonusFertig ? 95 : 75} Minuten · entwickelt im Seminar „Multimediale Lernumgebungen“ – keine
           offizielle Bescheinigung.
         </p>
       </article>

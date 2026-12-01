@@ -61,7 +61,7 @@ export const MODUL_QUELLEN: Record<ModulId, ModulQuellen> = {
   bonus: {
     grundlagen: [
       "Konzept SokraKI, Kapitel 9",
-      "Sokratische Planung aus Prototyp 1",
+      "Sokratische Planung aus der ersten Kursversion",
       "Prompt-Bausteine mit Chain of Thought",
       "KI-Entwurf und Überarbeitung: Sprachmodell (gekennzeichnet)",
     ],

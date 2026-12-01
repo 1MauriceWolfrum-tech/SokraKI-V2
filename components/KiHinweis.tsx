@@ -28,9 +28,8 @@ export function KiHinweis({ stelle }: { stelle: KiStelle }) {
           <KiMarke text="KI-Stelle" /> KI ist hier gerade nicht aktiv
         </p>
         <p>
-          An dieser Stelle kann eine KI arbeiten
-          {status.grund === "nur-lokal" ? " – sie ist aber nur auf dem eigenen Rechner verfügbar." : ", sie ist aber gerade nicht eingerichtet."}{" "}
-          {s.ohneKi} Es werden keine Daten gesendet.
+          An dieser Stelle kann eine KI arbeiten, in dieser Version ist sie aber nicht freigeschaltet. {s.ohneKi} Es
+          werden keine Daten gesendet.
         </p>
       </aside>
     );

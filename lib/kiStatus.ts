@@ -5,7 +5,7 @@ import type { KiStatus } from "@/lib/typen";
 
 // Fragt einmal pro Seitenaufruf beim Server nach, ob die KI aktiv ist (für die Kennzeichnung der KI-Stellen).
 
-const AUS: KiStatus = { aktiv: false, modell: null, weg: null, grund: "nicht-eingerichtet" };
+const AUS: KiStatus = { aktiv: false, modell: null, weg: null };
 let anfrage: Promise<KiStatus> | null = null;
 
 export function useKiStatus(): KiStatus | null {

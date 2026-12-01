@@ -40,31 +40,44 @@ export type KiAnfrage = {
   // JSON-Schema, wenn die Antwort strukturiert sein soll.
   schema?: Record<string, unknown>;
   maxTokens?: number;
+  // Kennung des Besuchers für das Limit pro Person (siehe besucherKennung).
+  besucher?: string;
 };
 
-export class KiNichtVerfuegbar extends Error {}
+class KiNichtVerfuegbar extends Error {}
 export class KiFormatFehler extends Error {}
-export class KiLimitErreicht extends Error {}
+class KiLimitErreicht extends Error {}
 
-// Kostenbremse: höchstens so viele KI-Aufrufe pro Minute und pro 24 Stunden (zählt ab Serverstart).
-// Ein kompletter Kursdurchlauf braucht etwa 11 Aufrufe.
+// Kostenbremse: höchstens so viele KI-Aufrufe pro Minute und pro 24 Stunden insgesamt sowie pro Besucher und
+// Stunde (zählt ab Serverstart, nur im Arbeitsspeicher). Ein kompletter Kursdurchlauf braucht etwa 11 Aufrufe.
+// Bei mehreren Server-Instanzen gilt das Limit je Instanz – deshalb beim KI-Schlüssel zusätzlich ein Ausgabenlimit setzen.
 const LIMIT_PRO_MINUTE = Number(process.env.KI_LIMIT_PRO_MINUTE) || 20;
 const LIMIT_PRO_TAG = Number(process.env.KI_LIMIT_PRO_TAG) || 300;
-const speicher = globalThis as typeof globalThis & { __sokrakiKiAufrufe?: number[] };
+const LIMIT_PRO_BESUCHER = Number(process.env.KI_LIMIT_PRO_BESUCHER_STUNDE) || 30;
+const speicher = globalThis as typeof globalThis & { __sokrakiKiAufrufe?: number[]; __sokrakiBesucher?: Map<string, number[]> };
 const aufrufe = (speicher.__sokrakiKiAufrufe ??= []);
+const besucherAufrufe = (speicher.__sokrakiBesucher ??= new Map<string, number[]>());
 
-function kostenbremse() {
+function kostenbremse(besucher = "lokal") {
   const jetzt = Date.now();
   while (aufrufe.length > 0 && jetzt - aufrufe[0] > 86_400_000) aufrufe.shift();
   const letzteMinute = aufrufe.filter((t) => jetzt - t < 60_000).length;
   if (letzteMinute >= LIMIT_PRO_MINUTE || aufrufe.length >= LIMIT_PRO_TAG) {
     throw new KiLimitErreicht(`KI-Limit erreicht (${letzteMinute}/min, ${aufrufe.length}/Tag).`);
   }
+  for (const [k, liste] of besucherAufrufe) {
+    const frisch = liste.filter((t) => jetzt - t < 3_600_000);
+    if (frisch.length) besucherAufrufe.set(k, frisch);
+    else besucherAufrufe.delete(k);
+  }
+  const eigene = besucherAufrufe.get(besucher) ?? [];
+  if (eigene.length >= LIMIT_PRO_BESUCHER) throw new KiLimitErreicht("KI-Limit pro Besucher erreicht.");
+  besucherAufrufe.set(besucher, [...eigene, jetzt]);
   aufrufe.push(jetzt);
 }
 
 export async function frageKi(anfrage: KiAnfrage): Promise<string> {
-  kostenbremse();
+  kostenbremse(anfrage.besucher);
   return KI_MODUS === "openrouter" ? frageOpenRouter(anfrage) : frageClaude(anfrage);
 }
 
@@ -102,12 +115,12 @@ async function frageClaude({ system, nachrichten, anweisung, schema, maxTokens =
 
 export function fehlerHinweis(fehler: unknown): string {
   if (fehler instanceof OpenRouterFehler) return fehler.hinweis;
-  if (fehler instanceof KiLimitErreicht) return "Das KI-Limit dieses Rechners ist erreicht (Kostenbremse).";
-  if (fehler instanceof Anthropic.AuthenticationError) return "KI-Zugang abgelehnt – prüfe die Zugangsdaten.";
+  if (fehler instanceof KiLimitErreicht) return "Das KI-Kontingent ist für den Moment aufgebraucht.";
+  if (fehler instanceof Anthropic.AuthenticationError) return "Die KI ist gerade nicht verfügbar.";
   if (fehler instanceof Anthropic.RateLimitError) return "KI gerade ausgelastet.";
   if (fehler instanceof Anthropic.APIError) return `KI-Fehler ${fehler.status ?? ""}`.trim() + ".";
   if (fehler instanceof KiNichtVerfuegbar) return "KI hat die Antwort abgebrochen.";
   if (fehler instanceof KiFormatFehler || fehler instanceof SyntaxError) return "Die KI-Antwort hatte nicht das erwartete Format.";
   if (fehler instanceof DOMException && fehler.name === "TimeoutError") return "Die KI hat zu lange gebraucht.";
-  return "KI nicht erreichbar oder nicht eingerichtet – Zugangsdaten prüfen (siehe README).";
+  return "Die KI ist gerade nicht erreichbar.";
 }

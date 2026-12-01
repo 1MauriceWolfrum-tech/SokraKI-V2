@@ -52,7 +52,7 @@ function anweisung(schritt: Schritt): string {
   return `Phase ${phase.nr} von 5 – ${phase.titel}: ${phase.funktion}. Stelle die passende Frage.`;
 }
 
-export function pruefeFrage(text: string): boolean {
+function pruefeFrage(text: string): boolean {
   const t = text.trim();
   const fragen = (t.match(/\?/g) ?? []).length;
   const saetze = t.split(/(?<=[.!?])\s+/).filter(Boolean).length;
@@ -65,6 +65,7 @@ export async function kiFrage(
   entscheidung: string,
   verlauf: Beitrag[],
   schritt: Schritt,
+  besucher: string,
 ): Promise<{ text: string | null; korrigiert: boolean }> {
   const system = systemprompt(szenario, entscheidung);
   // Verlauf als reiner Text: keine Denkblöcke früherer Antworten, neue Beiträge nur hinten angehängt.
@@ -79,13 +80,14 @@ export async function kiFrage(
   ];
   const a = anweisung(schritt);
   // Eine Frage ist kurz; die Obergrenze deckt Denk-Tokens ab und begrenzt die Kosten pro Aufruf.
-  const erster = await frageKi({ system, nachrichten, anweisung: a, maxTokens: 4000 });
+  const erster = await frageKi({ system, nachrichten, anweisung: a, maxTokens: 4000, besucher });
   if (pruefeFrage(erster)) return { text: erster, korrigiert: false };
   const zweiter = await frageKi({
     system,
     nachrichten,
     anweisung: `${a}\n\nKurze Erinnerung an unsere Abmachung: Stelle genau eine Frage, höchstens drei Sätze, keine Lösungen.`,
     maxTokens: 4000,
+    besucher,
   });
   return { text: pruefeFrage(zweiter) ? zweiter : null, korrigiert: true };
 }

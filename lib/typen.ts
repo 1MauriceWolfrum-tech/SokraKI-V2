@@ -32,7 +32,6 @@ export type KiStatus = {
   aktiv: boolean;
   modell: string | null;
   weg: string | null;
-  grund?: "nicht-eingerichtet" | "nur-lokal";
 };
 
 // KI-Lernbegleiter (Modul 4)

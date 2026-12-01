@@ -334,11 +334,6 @@ ol {
   max-width: 60ch;
 }
 
-.illustration {
-  width: 100%;
-  max-width: 420px;
-  justify-self: center;
-}
 
 .brotkrumen {
   display: flex;
@@ -858,9 +853,6 @@ ol {
   border-color: var(--hellblau);
 }
 
-.rand-flieder {
-  border-color: var(--flieder);
-}
 
 .rand-lindgruen {
   border-color: #cfe08f;
@@ -2448,9 +2440,6 @@ select:focus {
     grid-template-columns: 1fr;
   }
 
-  .illustration {
-    max-width: 280px;
-  }
 
   .infobox {
     transform: none;

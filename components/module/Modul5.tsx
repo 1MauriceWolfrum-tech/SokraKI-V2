@@ -117,7 +117,7 @@ function Feedback() {
 
   function speichern() {
     const daten = {
-      kurs: "KI bildungsgerecht im Unterricht einsetzen (Prototyp V2)",
+      kurs: "KI bildungsgerecht im Unterricht einsetzen",
       datum: new Date().toISOString().slice(0, 10),
       bewertungen: Object.fromEntries(FEEDBACK_AUSSAGEN.map((f) => [f.text, zahl(werte, `m5:fb:${f.id}`)])),
       verbesserung: text(werte, "m5:fb:offen"),

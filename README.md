@@ -1,7 +1,7 @@
-# KI bildungsgerecht im Unterricht einsetzen – SokraKI V2
+# KI bildungsgerecht im Unterricht einsetzen – SokraKI
 
 **Ein interaktiver Selbstlernkurs für angehende Lehrkräfte an beruflichen Schulen.**
-Prototyp aus dem Seminar *Multimediale Lernumgebungen* (Wirtschaftspädagogik). Bearbeitungsdauer: ca. 75 Minuten, mit Bonusmodul ca. 95 Minuten.
+Entwickelt im Seminar *Multimediale Lernumgebungen* (Wirtschaftspädagogik, Universität Bamberg). Bearbeitungsdauer: ca. 75 Minuten, mit Bonusmodul ca. 95 Minuten.
 
 ![Kursseite](docs/screenshots/kursseite.png)
 
@@ -151,6 +151,21 @@ npm run schutz-aktivieren
 
 ---
 
+## Veröffentlichen (Deploy)
+
+Die App ist ein normales Next.js-Projekt und läuft bei jedem Hoster mit Node.js 20 oder neuer (z. B. Vercel, Netlify, eigener Server).
+
+| Schritt | Was zu tun ist |
+| --- | --- |
+| 1. Bauen und starten | Build-Befehl `npm run build`, Start-Befehl `npm start` (lauscht auf allen Adressen, Port über `PORT`). Auf Vercel genügt es, das GitHub-Repo zu verbinden. |
+| 2. Hosting eintragen | In `lib/inhalte/rechtliches.ts` unter `HOSTING` Anbieter und Speicherdauer der Logdateien eintragen. Erst dann wird die Seite für Suchmaschinen freigegeben (vorher `noindex`). |
+| 3. HTTPS | Die Seite nur per HTTPS ausliefern (bei Vercel/Netlify automatisch). Der Server sendet dafür HSTS. |
+| 4. KI (optional) | **Standard: online aus.** Der Kurs läuft dann vollständig mit vorbereiteten Inhalten – ohne Kosten und ohne Datenweitergabe. Zum Freischalten beim Hoster als Umgebungsvariablen setzen: `KI_MODUS=openrouter`, `OPENROUTER_API_KEY` und `KI_ERLAUBTE_HOSTS=eure-adresse.de`. Beim Schlüssel unbedingt ein Ausgabenlimit setzen – die Kostenbremse zählt je Server-Instanz. |
+
+Den Schlüssel nie ins Repo schreiben, sondern nur in den Umgebungsvariablen des Hosters hinterlegen.
+
+---
+
 ## Datenschutz und Sicherheit
 
 **Bitte keine echten Schülerdaten eingeben.** Alle Personen in den Fällen sind erfunden.
@@ -163,9 +178,9 @@ npm run schutz-aktivieren
 | Leitfaden-Modus | Keine Daten verlassen den Rechner. |
 | KI-Modus | Gesprächstexte, Arbeitsaufträge, Arbeitsblätter und Verbesserungsvorschläge gehen an die KI – über OpenRouter an einen Anbieter ohne Datenspeicherung (bei Claude Haiku z. B. Google Vertex) oder direkt an die Claude API von Anthropic. Für den Einsatz mit Studierenden vorher Datenschutz klären. |
 | API-Schlüssel | Nur in `.env.local` (Git ignoriert alle `.env*`-Dateien außer `.env.example`). Er wird nur auf dem Server gelesen (`server-only`), nie an den Browser gegeben und nur an die festen OpenRouter-Adressen gesendet – ohne Weiterleitungen. Ein Git-Hook blockiert Commits mit `.env`-Dateien oder Schlüssel-Mustern. |
-| Erreichbarkeit | `npm run dev` ist nur auf dem eigenen Rechner erreichbar. `npm run dev:netzwerk` öffnet die App im WLAN und läuft dann immer ohne KI – der Schlüssel wird in diesem Modus nicht geladen. Zusätzlich nutzen die Schnittstellen die KI nur bei Aufrufen von `localhost`. |
+| Erreichbarkeit | `npm run dev` ist nur auf dem eigenen Rechner erreichbar. `npm run dev:netzwerk` öffnet die App im WLAN und läuft dann immer ohne KI – der Schlüssel wird in diesem Modus nicht geladen. Zusätzlich nutzen die Schnittstellen die KI nur bei Aufrufen von `localhost` oder von Adressen in `KI_ERLAUBTE_HOSTS` (online nur mit passender Browser-Herkunft). |
 | Schnittstellen | Nehmen nur JSON von der eigenen Seite an (Schutz vor fremden Webseiten und DNS-Rebinding), begrenzen die Größe auf 128 KB und prüfen Struktur und Länge jeder Anfrage. Antworten werden nicht zwischengespeichert. |
-| Kostenbremse | Höchstens 20 KI-Aufrufe pro Minute und 300 pro Tag (einstellbar), begrenzte Antwortlänge, Höchstpreis pro Modell. Zusätzlich empfohlen: beim OpenRouter-Schlüssel ein Ausgabenlimit setzen. |
+| Kostenbremse | Höchstens 20 KI-Aufrufe pro Minute, 300 pro Tag und 30 pro Besucher und Stunde (einstellbar), begrenzte Antwortlänge, Höchstpreis pro Modell. Zusätzlich empfohlen: beim OpenRouter-Schlüssel ein Ausgabenlimit setzen. |
 | Transparenz | Alle KI-Stellen sind gekennzeichnet (vgl. Art. 50 KI-Verordnung): Hinweis vor der Nutzung mit Modell und gesendeten Daten, Markierung jeder KI-Antwort, Übersicht auf der Kursseite, Vermerk im PDF. Der Status kommt von `/api/ki-status` (nur Modus und Modellname, keine Zugangsdaten). |
 | Browser | Content Security Policy: Die Seite lädt und sendet nur an die eigene Adresse. Dazu weitere Sicherheits-Header (kein Einbetten in fremde Seiten, kein Referrer, keine Kamera/Mikrofon). |
 
