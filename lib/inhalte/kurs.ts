@@ -8,29 +8,35 @@ export const KURS = {
   untertitel: "Ein interaktiver Selbstlernkurs für angehende Lehrkräfte an beruflichen Schulen",
   einleitung:
     "Entdecke, wie du KI im BWL- und Mathematikunterricht so einsetzt, dass möglichst alle Lernenden davon profitieren – und wo KI bestehende Ungleichheiten verstärken kann.",
-  ueberblick: [
-    "KI-Chatbots erklären Fachbegriffe, vereinfachen Aufgaben und liefern auf Knopfdruck Lösungen. Ob davon alle Lernenden profitieren, ist damit aber noch nicht entschieden: Geräte, Vorwissen, Sprache und die Fähigkeit, KI-Antworten zu prüfen, sind in beruflichen Klassen sehr unterschiedlich verteilt.",
-    "In diesem Kurs klärst du zuerst, was Bildungsgerechtigkeit bedeutet und welche Chancen und Risiken KI mit sich bringt. Danach triffst du Entscheidungen in zwei Unterrichtsfällen aus BWL und Mathematik und prüfst sie in einem sokratischen Dialog mit einem KI-Lernbegleiter, der dir Fragen stellt statt Antworten zu geben.",
-    "Im optionalen Bonusmodul planst du ein Arbeitsblatt im sokratischen Dialog, lässt es von einer KI entwerfen und prüfst es mit einer Checkliste. Denn eines zieht sich durch den ganzen Kurs: Die fachliche und didaktische Verantwortung bleibt bei dir.",
-  ],
+  ueberblick: {
+    einstieg:
+      "KI hilft beim Lernen – aber nicht allen gleich. Geräte, Vorwissen, Sprache und KI-Kompetenz sind in beruflichen Klassen ungleich verteilt.",
+    punkte: [
+      "Grundlagen: Bildungsgerechtigkeit sowie Chancen und Risiken von KI",
+      "Praxis: Entscheidungen in zwei Unterrichtsfällen aus BWL und Mathe",
+      "Reflexion: sokratischer Dialog mit einem KI-Lernbegleiter, der fragt statt antwortet",
+      "Bonus: Arbeitsblatt mit KI erstellen und kritisch prüfen",
+    ],
+    fazit: "Die fachliche und didaktische Verantwortung bleibt bei dir.",
+  },
   lernziele: [
     {
       titel: "Wissen und Verstehen",
-      text: "Du kannst grundlegende Konzepte der Bildungsgerechtigkeit erläutern und Chancen sowie Risiken des KI-Einsatzes im Bildungsbereich beschreiben.",
+      text: "Bildungsgerechtigkeit erläutern, Chancen und Risiken von KI beschreiben.",
     },
     {
       titel: "Analysieren und Bewerten",
-      text: "Du kannst Unterrichtssituationen analysieren und begründet beurteilen, inwiefern der Einsatz von KI Bildungsgerechtigkeit fördert oder gefährdet.",
+      text: "Unterrichtssituationen analysieren und begründet beurteilen, ob KI Gerechtigkeit fördert oder gefährdet.",
     },
     {
       titel: "Anwenden und Reflektieren",
-      text: "Du kannst KI zur Erstellung von Unterrichtsmaterial nutzen, die Ergebnisse fachlich und didaktisch prüfen und Verbesserungen entwickeln.",
+      text: "Unterrichtsmaterial mit KI erstellen, fachlich und didaktisch prüfen und verbessern.",
     },
   ],
   voraussetzungen: [
-    "Grundlegende Kenntnisse über KI sind hilfreich, aber nicht erforderlich.",
-    "Du brauchst nur einen Browser. Ein KI-Konto ist nicht nötig.",
-    "Plane etwa 75 Minuten ein, mit Bonusmodul etwa 95 Minuten. Du kannst jederzeit unterbrechen.",
+    "KI-Vorwissen hilfreich, aber nicht nötig",
+    "Nur ein Browser – kein KI-Konto",
+    "ca. 75 Min., mit Bonus ca. 95 Min. – jederzeit unterbrechbar",
   ],
 };
 

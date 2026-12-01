@@ -57,7 +57,7 @@ export function KiUebersicht() {
   return (
     <>
       <p>
-        Eine KI arbeitet nur an drei klar gekennzeichneten Stellen. Du erkennst sie an dieser Marke: <KiMarke />
+        KI arbeitet nur an drei Stellen – erkennbar an dieser Marke: <KiMarke />
       </p>
       <ul className="ki-liste">
         {Object.values(KI_STELLEN).map((s) => (
@@ -71,7 +71,7 @@ export function KiUebersicht() {
         <p className={`ki-status ${status.aktiv ? "" : "ki-status-aus"}`}>
           {status.aktiv
             ? `Aktuell eingerichtet: ${status.modell} ${status.weg}.`
-            : "Aktuell ist keine KI eingerichtet – alle drei Stellen laufen mit vorbereiteten Inhalten, und es werden keine Daten gesendet."}
+            : "Aktuell ist keine KI eingerichtet: Alle drei Stellen nutzen vorbereitete Inhalte, es werden keine Daten gesendet."}
         </p>
       )}
       <p className="hilfe">{KI_DATENSCHUTZ}</p>

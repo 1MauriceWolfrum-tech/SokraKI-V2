@@ -30,4 +30,4 @@ export const KI_DATENSCHUTZ =
 export const KI_GRENZEN = "KI-Antworten können Fehler enthalten – prüfe sie kritisch.";
 
 export const KI_OHNE =
-  "Alle anderen Inhalte – Texte, Quizze, Escape Room, Rückmeldungen und Musterlösungen – hat das Projektteam selbst erstellt. Dort arbeitet keine KI.";
+  "Alles andere – Texte, Quizze, Escape Room, Rückmeldungen, Musterlösungen – stammt vom Projektteam, ohne KI.";

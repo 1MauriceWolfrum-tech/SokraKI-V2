@@ -244,6 +244,86 @@ ol {
   padding-bottom: 2rem;
 }
 
+/* Hintergrundvideo der Kursseite: Video, heller Schleier für die Lesbarkeit, Pause-Knopf */
+.held-mit-video {
+  position: relative;
+  padding-top: 3rem;
+}
+
+.held-mit-video .held-innen {
+  position: relative;
+  z-index: 1;
+  min-height: 420px;
+  padding-bottom: 4rem;
+}
+
+.held-mit-video .infobox {
+  position: relative;
+  z-index: 2;
+}
+
+.held-medien {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+  background: #dfe7f1;
+}
+
+.held-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.held-schleier {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(251, 252, 253, 0.96) 0%,
+    rgba(251, 252, 253, 0.9) 38%,
+    rgba(251, 252, 253, 0.55) 62%,
+    rgba(251, 252, 253, 0.12) 100%
+  );
+}
+
+.held-video-knopf {
+  position: absolute;
+  top: 1rem;
+  right: 1.25rem;
+  z-index: 3;
+  width: 2.6rem;
+  height: 2.6rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.8);
+  background: rgba(21, 58, 107, 0.72);
+  color: #fff;
+  cursor: pointer;
+}
+
+.held-video-knopf:hover {
+  background: var(--marke-dunkel);
+}
+
+.held-video-knopf:focus-visible {
+  outline: 3px solid var(--lime);
+  outline-offset: 2px;
+}
+
+@media (max-width: 860px) {
+  .held-schleier {
+    background: rgba(251, 252, 253, 0.88);
+  }
+
+  .held-mit-video .held-innen {
+    min-height: 0;
+  }
+}
+
 .held-klein h1 {
   font-size: clamp(1.8rem, 3.6vw, 2.6rem);
 }
@@ -614,6 +694,72 @@ ol {
 /* Modulseite: Lernschritte */
 .schrittnav ol {
   gap: 0.35rem;
+}
+
+/* Modulseite: Lernschritte und Quellen in einer gemeinsamen, mitlaufenden Seitenspalte */
+.seitenspalte-innen {
+  position: sticky;
+  top: 90px;
+  max-height: calc(100vh - 110px);
+  overflow-y: auto;
+  display: grid;
+  gap: 1.75rem;
+  padding-bottom: 1rem;
+}
+
+.seitenspalte .schrittnav ol {
+  position: static;
+}
+
+.modulquellen {
+  border-top: 1px solid var(--rand);
+  padding-top: 1.25rem;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.modulquellen .seitennav-titel {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.5rem;
+}
+
+.modulquellen-kopf {
+  font-weight: 700;
+  margin: 0.75rem 0 0.3rem;
+}
+
+.modulquellen ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.3rem;
+}
+
+.modulquellen-literatur {
+  color: var(--text-leise);
+  overflow-wrap: anywhere;
+}
+
+.modulquellen-details summary {
+  cursor: pointer;
+  color: var(--marke);
+}
+
+.seitenspalte-innen {
+  scrollbar-width: thin;
+}
+
+.modulquellen-leer {
+  color: var(--text-leise);
+  margin: 0;
+}
+
+.modulquellen-link {
+  display: inline-block;
+  margin-top: 0.9rem;
+  font-weight: 600;
 }
 
 .schritt-link {
@@ -1462,7 +1608,8 @@ thead th {
   background: var(--text-leise);
 }
 
-.ki-liste {
+.ki-liste,
+.stichpunkte {
   padding-left: 1.2rem;
   display: grid;
   gap: 0.35rem;
@@ -2327,6 +2474,19 @@ select:focus {
     gap: 0.5rem 1rem;
   }
 
+  .seitenspalte,
+  .seitenspalte-innen {
+    display: contents;
+  }
+
+  .seiteninhalt {
+    order: 1;
+  }
+
+  .modulquellen {
+    order: 2;
+  }
+
   .schrittnav ol {
     position: static;
     display: flex;
@@ -2735,5 +2895,103 @@ select:focus {
 @media (max-width: 420px) {
   .marke-text {
     display: none;
+  }
+}
+
+/* Rechtliche Seiten: Impressum, Datenschutz, Barrierefreiheit, 404 */
+.rechtstext h2 {
+  font-size: 1.2rem;
+  margin: 2rem 0 0.5rem;
+}
+
+.rechtstext p,
+.rechtstext li {
+  line-height: 1.6;
+}
+
+.rechtstext-stand {
+  margin-top: 2.5rem;
+}
+
+.platzhalter {
+  background: var(--warnung-zart);
+  color: var(--warnung);
+  border: 1px dashed var(--warnung);
+  border-radius: 6px;
+  padding: 0 0.3rem;
+}
+
+.kurzfassung {
+  background: var(--marke-zart);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.kurzfassung .modulquellen-kopf {
+  margin-top: 0;
+}
+
+/* Fußzeile mit Links */
+.fusszeile-text {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.fusszeile-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+}
+
+.fusszeile-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+  color: var(--marke);
+  text-decoration: none;
+}
+
+.fusszeile-links a:hover {
+  text-decoration: underline;
+}
+
+.fusszeile-copy {
+  font-size: 0.8rem;
+}
+
+/* Hinweis zur Speicherung (statt Cookie-Banner) */
+.speicherhinweis {
+  position: fixed;
+  left: 50%;
+  bottom: 1rem;
+  transform: translateX(-50%);
+  width: min(720px, calc(100% - 2rem));
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1rem 0.9rem 1.25rem;
+  background: #fff;
+  border: 1px solid var(--rand);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 30px rgba(20, 18, 31, 0.14);
+  font-size: 0.9rem;
+}
+
+.speicherhinweis p {
+  margin: 0;
+  flex: 1;
+}
+
+.speicherhinweis .knopf {
+  flex: none;
+}
+
+@media (max-width: 560px) {
+  .speicherhinweis {
+    flex-direction: column;
+    align-items: stretch;
   }
 }
