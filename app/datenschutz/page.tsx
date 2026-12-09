@@ -33,7 +33,13 @@ export default function Datenschutz() {
       </p>
       <ul className="stichpunkte">
         <li>
-          <strong>Hosting:</strong> <Angabe>{HOSTING.anbieter}</Angabe>, verarbeitet in unserem Auftrag (Art. 28 DSGVO)
+          <strong>Server:</strong> <Angabe>{HOSTING.server}</Angabe>
+        </li>
+        <li>
+          <strong>Weiterleitung und Schutz:</strong> <Angabe>{HOSTING.vermittlung}</Angabe>. Cloudflare leitet die
+          Aufrufe verschlüsselt an den Server weiter, stellt HTTPS bereit und wehrt Angriffe ab. Auftragsverarbeitung
+          nach Art. 28 DSGVO (Data Processing Addendum von Cloudflare); Übermittlung in die USA auf Grundlage des EU-U.S.
+          Data Privacy Framework (Art. 45 DSGVO)
         </li>
         <li>
           <strong>Speicherdauer der Logdateien:</strong> <Angabe>{HOSTING.logDauer}</Angabe>
@@ -92,6 +98,10 @@ export default function Datenschutz() {
         <li>
           <strong>Einstellungen:</strong> nur Anbieter ohne Speicherung der Anfragen (Zero Data Retention), keine Nutzung
           zum Training
+        </li>
+        <li>
+          <strong>Limit pro Besucher:</strong> Für das KI-Limit wird deine IP-Adresse höchstens eine Stunde im
+          Arbeitsspeicher des Servers gehalten und nicht gespeichert (Art. 6 Abs. 1 lit. f DSGVO, Schutz vor Missbrauch).
         </li>
         <li>
           <strong>Drittland:</strong> OpenRouter sitzt in den USA. Die Übermittlung beruht auf deiner ausdrücklichen

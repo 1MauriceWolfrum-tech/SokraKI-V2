@@ -158,7 +158,7 @@ Die App ist ein normales Next.js-Projekt und läuft bei jedem Hoster mit Node.js
 | Schritt | Was zu tun ist |
 | --- | --- |
 | 1. Bauen und starten | Build-Befehl `npm run build`, Start-Befehl `npm start` (lauscht auf allen Adressen, Port über `PORT`). Auf Vercel genügt es, das GitHub-Repo zu verbinden. |
-| 2. Hosting eintragen | In `lib/inhalte/rechtliches.ts` unter `HOSTING` Anbieter und Speicherdauer der Logdateien eintragen. Erst dann wird die Seite für Suchmaschinen freigegeben (vorher `noindex`). |
+| 2. Hosting eintragen | In `lib/inhalte/rechtliches.ts` unter `HOSTING` den Server (`server`), den vorgeschalteten Dienst zur Weiterleitung (`vermittlung`) und die Speicherdauer der Logdateien (`logDauer`) eintragen. Erst dann wird die Seite für Suchmaschinen freigegeben (vorher `noindex`). Die App kann auch selbst gehostet hinter einem Cloudflare Tunnel laufen: dann mit `npm run start:lokal` starten, sodass sie nur über den Tunnel erreichbar ist. |
 | 3. HTTPS | Die Seite nur per HTTPS ausliefern (bei Vercel/Netlify automatisch). Der Server sendet dafür HSTS. |
 | 4. KI (optional) | **Standard: online aus.** Der Kurs läuft dann vollständig mit vorbereiteten Inhalten – ohne Kosten und ohne Datenweitergabe. Zum Freischalten beim Hoster als Umgebungsvariablen setzen: `KI_MODUS=openrouter`, `OPENROUTER_API_KEY` und `KI_ERLAUBTE_HOSTS=eure-adresse.de`. Beim Schlüssel unbedingt ein Ausgabenlimit setzen – die Kostenbremse zählt je Server-Instanz. |
 
