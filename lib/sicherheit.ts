@@ -61,7 +61,12 @@ export function kiFuerHostFreigeschaltet(request: Request): boolean {
 }
 
 // Grobe Kennung des Besuchers für das Limit pro Person. Wird nur im Arbeitsspeicher gehalten, nie gespeichert.
+// Hinter einem Cloudflare Tunnel hat "cf-connecting-ip" Vorrang: Den Header setzt Cloudflare selbst, der Besucher
+// kann ihn nicht fälschen. Bei X-Forwarded-For hängt Cloudflare nur hinten an – der erste Eintrag wäre fälschbar
+// und das Limit ließe sich umgehen. Ohne Cloudflare (andere Hoster, lokale Entwicklung) gilt die bisherige Reihenfolge.
 export function besucherKennung(request: Request): string {
+  const cloudflare = request.headers.get("cf-connecting-ip")?.trim();
+  if (cloudflare) return cloudflare;
   const weitergeleitet = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
   return weitergeleitet || request.headers.get("x-real-ip") || "lokal";
 }
