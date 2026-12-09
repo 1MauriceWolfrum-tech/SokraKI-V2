@@ -10,9 +10,13 @@ export const BETREIBER = {
 };
 
 // Beim Deploy eintragen. Solange hier Platzhalter stehen, wird die Seite nicht in Suchmaschinen aufgenommen.
+// Betrieb: eigener Raspberry Pi, von außen erreichbar über einen Cloudflare Tunnel (kostenloser Tarif).
+// Anschrift laut https://www.cloudflare.com/privacypolicy/ (Stand 4. November 2025).
 export const HOSTING = {
-  anbieter: "[Name und Anschrift des Hosting-Anbieters]",
-  logDauer: "[Speicherdauer der Server-Logdateien laut Anbieter, z. B. 7 Tage]",
+  server: "Eigener Server (Raspberry Pi) des Verantwortlichen in Deutschland, kein externer Hosting-Anbieter",
+  vermittlung: "Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA",
+  logDauer:
+    "Eigener Server: keine Zugriffsprotokolle mit IP-Adressen, Fehlerprotokolle ohne IP-Adressen höchstens 7 Tage. Cloudflare: gemäß Cloudflare-Datenschutzerklärung, dort ohne feste Frist",
 };
 
 export const IST_VOLLSTAENDIG = !Object.values(HOSTING).some((w) => w.startsWith("["));
